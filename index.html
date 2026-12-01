@@ -289,7 +289,7 @@ dialog[open] .modal{animation:sube .5s var(--ease)}
 .dlg-llegar video{display:block;width:100%;height:auto;max-height:86vh;aspect-ratio:9/16;background:#000}
 .dlg-llegar .cerrar{position:absolute;top:10px;right:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--linea2);background:rgba(5,5,10,.7);color:#fff;font-size:1.4rem;cursor:pointer}
 @media (max-width:1000px){.llegar{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:520px){.mapa-logos img{height:20px}.mapa-logos img:last-child{height:15px}.modos{display:flex}.modos button{flex:1;justify-content:center;padding:10px 8px}.llegar-ctas .btn{flex:1 1 calc(50% - 10px)}}
+@media (max-width:520px){.mapa-logos img{height:20px}.mapa-logos img:last-child{height:15px}.modos{display:flex}.modos button{flex:1;justify-content:center;padding:10px 8px}.mapa-logos{gap:10px;padding-inline:14px}.llegar-ctas .btn{flex:1 1 calc(50% - 10px);min-width:0;white-space:normal;text-align:center;padding-inline:10px}}
 
 /* ---------- Llamado final ---------- */
 .final{position:relative;isolation:isolate;overflow:hidden;padding-block:150px;text-align:center}
@@ -570,7 +570,7 @@ footer .logos img{height:42px;width:auto}
   </div>
 </section>
 
-<section class="bloque wrap" id="llegar" style="padding-top:0" aria-labelledby="t-llegar">
+<section class="bloque wrap" id="llegar" style="padding-top:0;scroll-margin-top:80px" aria-labelledby="t-llegar">
   <div class="cab rv">
     <div>
       <div class="eyebrow">Cómo llegar</div>
@@ -895,12 +895,12 @@ const pins=app.querySelectorAll('.mapa .pin'),tabs=app.querySelectorAll('.modos 
 maps=document.getElementById('lMaps'),waze=document.getElementById('lWaze'),nota=document.getElementById('lNotaTaxi');
 const marca=p=>{pins.forEach(g=>g.classList.toggle('on',g.dataset.p===p));app.querySelectorAll('.pasos li').forEach(li=>li.classList.toggle('on',li.dataset.p===p))};
 app.querySelectorAll('.pasos li').forEach(li=>{li.addEventListener('mouseenter',()=>marca(li.dataset.p));li.addEventListener('mouseleave',()=>marca(null));li.addEventListener('click',()=>marca(li.dataset.p))});
-pins.forEach(g=>{g.style.cursor='pointer';g.addEventListener('click',()=>{const m=g.dataset.p==='A'?'taxi':(app.dataset.modo==='taxi'&&g.dataset.p==='5'?'taxi':'coche');modo(m);marca(g.dataset.p)})});
+pins.forEach(g=>{g.style.cursor='pointer';g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',g.dataset.p==='A'?'Ruta en taxi o Uber':'Paso '+g.dataset.p);const act=()=>{const m=g.dataset.p==='A'?'taxi':(app.dataset.modo==='taxi'&&g.dataset.p==='5'?'taxi':'coche');modo(m);marca(g.dataset.p)};g.addEventListener('click',act);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}})});
 function modo(m){app.dataset.modo=m;tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.modo===m));
 document.getElementById('pasos-coche').hidden=m!=='coche';document.getElementById('pasos-taxi').hidden=m!=='taxi';
 maps.href=maps.dataset[m];waze.href=waze.dataset[m];nota.hidden=m!=='taxi';marca(null)}
 tabs.forEach(t=>t.addEventListener('click',()=>modo(t.dataset.modo)));
-const cd=document.getElementById('copiarDir');cd.addEventListener('click',()=>{try{navigator.clipboard.writeText('Expedition FEMSA, Av. Fernando García Roel, Tecnológico, Monterrey, N.L.');cd.textContent='Copiado'}catch(e){}});
+const cd=document.getElementById('copiarDir');const no=()=>{cd.textContent='Copia el texto'};cd.addEventListener('click',()=>{try{navigator.clipboard.writeText('Expedition FEMSA, Av. Fernando García Roel, Tecnológico, Monterrey, N.L.').then(()=>{cd.textContent='Copiado'},no)}catch(e){no()}});
 const d=document.getElementById('dlgLlegar'),v=document.getElementById('vLlegar');
 document.getElementById('lVideo').addEventListener('click',()=>{d.showModal();v.play().catch(()=>{})});
 const cerrar=()=>{v.pause();d.close()};document.getElementById('cerrarLlegar').addEventListener('click',cerrar);
