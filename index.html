@@ -253,6 +253,44 @@ dialog[open] .modal{animation:sube .5s var(--ease)}
 .dato span{font-size:.7rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--tenue);padding-top:5px}
 .copy{margin-left:10px;background:none;border:1px solid var(--linea2);color:var(--blanco);border-radius:999px;padding:3px 12px;font:inherit;font-size:.76rem;cursor:pointer}
 
+/* ---------- Cómo llegar ---------- */
+.llegar{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:start}
+.mapa-card{margin:0;border:1px solid var(--linea2);border-radius:26px;overflow:hidden;background:#08080f;box-shadow:0 40px 90px -40px rgba(168,85,247,.55)}
+.mapa-logos{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 22px;border-bottom:1px solid var(--linea)}
+.mapa-logos img{height:26px;width:auto;opacity:.9}
+.mapa-logos img:last-child{height:20px}
+.mapa-card svg{display:block;width:100%;height:auto}
+.mapa-card figcaption{font-size:.72rem;color:var(--tenue);padding:10px 22px 14px;border-top:1px solid var(--linea)}
+.mapa .pin circle{transform-box:fill-box;transform-origin:center;transition:transform .35s var(--ease),filter .35s}
+.mapa .pin.on circle{transform:scale(1.35);filter:drop-shadow(0 0 10px #22D3EE)}
+.mapa .ruta{transition:opacity .4s}
+#llegarApp[data-modo=coche] .mapa .taxi{opacity:.18}
+#llegarApp[data-modo=taxi] .mapa .coche,#llegarApp[data-modo=taxi] .mapa .pie{opacity:.18}
+#llegarApp[data-modo=taxi] .mapa .pin[data-p="5"]{opacity:1}
+.mapa .halo{animation:latido 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes latido{50%{opacity:.45;transform:scale(.88)}}
+.mapa #rPie{animation:camina 1.6s linear infinite}
+@keyframes camina{to{stroke-dashoffset:-26}}
+.modos{display:inline-flex;gap:6px;padding:6px;border:1px solid var(--linea2);border-radius:999px;background:rgba(255,255,255,.02)}
+.modos button{display:inline-flex;align-items:center;gap:8px;border:0;background:none;color:var(--suave);font:inherit;font-weight:600;font-size:.88rem;padding:10px 18px;border-radius:999px;cursor:pointer}
+.modos button svg{width:18px;height:18px}
+.modos button[aria-selected=true]{background:var(--grad);color:#fff}
+.pasos{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--linea)}
+.pasos li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:16px 10px;border-bottom:1px solid var(--linea);color:var(--tenue);font-size:.95rem;line-height:1.5;border-radius:14px;cursor:default;transition:background .3s}
+.pasos li:hover,.pasos li.on{background:rgba(168,85,247,.08)}
+.pasos li b{display:block;color:var(--blanco);font-size:1.02rem;margin-bottom:2px}
+.pasos .pn{color:#fff;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,#A855F7,#2D6DF6);box-shadow:0 0 0 2px rgba(255,255,255,.85) inset}
+.pasos .pn.a{background:#F59E0B;color:#0b0b10}
+.llegar-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.llegar-nota{margin:16px 0 0;color:var(--tenue);font-size:.9rem}
+.llegar-nota b{color:var(--blanco)}
+.dlg-llegar{padding:0;border:1px solid var(--linea2);border-radius:22px;background:#000;max-width:min(420px,92vw);overflow:hidden}
+.dlg-llegar::backdrop{background:rgba(5,5,10,.82);backdrop-filter:blur(6px)}
+.dlg-llegar video{display:block;width:100%;height:auto;max-height:86vh;aspect-ratio:9/16;background:#000}
+.dlg-llegar .cerrar{position:absolute;top:10px;right:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--linea2);background:rgba(5,5,10,.7);color:#fff;font-size:1.4rem;cursor:pointer}
+@media (max-width:1000px){.llegar{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.mapa-logos img{height:20px}.mapa-logos img:last-child{height:15px}.modos{display:flex}.modos button{flex:1;justify-content:center;padding:10px 8px}.llegar-ctas .btn{flex:1 1 calc(50% - 10px)}}
+
 /* ---------- Llamado final ---------- */
 .final{position:relative;isolation:isolate;overflow:hidden;padding-block:150px;text-align:center}
 .final::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/ondas.jpg) center bottom/cover no-repeat;opacity:.9}
@@ -344,7 +382,7 @@ footer .logos img{height:42px;width:auto}
     <img class="marca" src="img/innovai.png" alt="InnovAI">
     <img class="imef" src="img/imef.png" alt="IMEF Grupo Monterrey">
     <nav aria-label="Secciones">
-      <a href="#promo">Video</a><a href="#foro">El foro</a><a href="#programa">Programa</a><a href="#ponentes">Ponentes</a><a href="#videos">Videos</a><a href="#sede">Sede</a><a href="#costos">Costos</a>
+      <a href="#promo">Video</a><a href="#foro">El foro</a><a href="#programa">Programa</a><a href="#ponentes">Ponentes</a><a href="#videos">Videos</a><a href="#sede">Sede</a><a href="#llegar">Cómo llegar</a><a href="#costos">Costos</a>
     </nav>
     <a class="btn prim sm" href="https://satma.wufoo.com/forms/registro-5a-foro-de-innovacian-y-emprendimiento/" target="_blank" rel="noopener">Registrarme</a>
   </div>
@@ -521,7 +559,7 @@ footer .logos img{height:42px;width:auto}
       <div class="eyebrow">Sede</div>
       <h2 id="t-sede">Salón Polivalente, <span class="grad">Expedition FEMSA</span></h2>
       <p>Tecnológico de Monterrey, Campus Monterrey, frente a Rectoría. Av. Eugenio Garza Sada, Col. Tecnológico, Monterrey, N.L.</p>
-      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Expedition+FEMSA+Tec+de+Monterrey" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Cómo llegar</a>
+      <a class="btn" href="#llegar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Cómo llegar</a>
     </div>
     <div class="datos rv">
       <div class="dato"><span>Fecha</span>Jueves 3 de diciembre de 2026</div>
@@ -531,6 +569,134 @@ footer .logos img{height:42px;width:auto}
     </div>
   </div>
 </section>
+
+<section class="bloque wrap" id="llegar" style="padding-top:0" aria-labelledby="t-llegar">
+  <div class="cab rv">
+    <div>
+      <div class="eyebrow">Cómo llegar</div>
+      <h2 id="t-llegar">Llega directo, <span class="grad">sin perderte en el campus</span></h2>
+    </div>
+    <p>El acceso más cómodo es por el estacionamiento E2. Sigue los cinco pasos o, si llegas en taxi o Uber, baja directo en la entrada de Expedition.</p>
+  </div>
+  <div class="llegar" id="llegarApp" data-modo="coche">
+    <figure class="mapa-card rv">
+      <div class="mapa-logos"><img src="img/llegar/tec.png" alt="Tecnológico de Monterrey"><img src="img/llegar/distrito.png" alt="Distrito de Innovación Monterrey"><img src="img/llegar/expedition.png" alt="Expedition FEMSA"></div>
+      <svg class="mapa" viewBox="0 0 800 900" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mapa-t">
+  <title id="mapa-t">Croquis de llegada: estacionamiento E2 por Av. Junco de la Vega y caminata hasta Expedition FEMSA</title>
+  <defs>
+    <linearGradient id="gRuta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#A855F7"/></linearGradient>
+    <linearGradient id="gPin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A855F7"/><stop offset="1" stop-color="#2D6DF6"/></linearGradient>
+    <radialGradient id="gHalo"><stop offset="0" stop-color="#22D3EE" stop-opacity=".55"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient>
+    <pattern id="pRejilla" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,.035)" stroke-width="1"/></pattern>
+    <marker id="mFlecha" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#A855F7"/></marker>
+    <filter id="fBrillo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="800" height="900" fill="#08080f"/>
+  <rect width="800" height="900" fill="url(#pRejilla)"/>
+  <!-- Campus -->
+  <path d="M120 70 L455 150 L760 440 L340 800 Z" fill="#0e0e1b"/>
+  <g fill="#0f2a24" opacity=".85">
+    <path d="M470 330 L560 320 L548 400 L455 405 Z"/>
+    <path d="M430 430 L560 420 L555 470 L425 478 Z"/>
+    <path d="M440 500 L540 495 L530 540 L440 545 Z"/>
+    <path d="M195 500 L330 490 L360 560 L235 590 Z"/>
+    <path d="M240 610 L270 640 L250 680 Z"/>
+    <path d="M560 640 L700 600 L720 680 L590 740 Z"/>
+    <path d="M430 700 L470 690 L455 745 Z"/>
+  </g>
+  <!-- Calles -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#1c1c30" stroke-width="30">
+      <path id="c-abril" d="M-30 45 L470 138"/><path d="M470 138 L575 -30"/>
+      <path id="c-junco" d="M470 138 L830 470"/>
+      <path id="c-pirineos" d="M-30 225 L95 -30"/>
+      <path id="c-garza" d="M-10 175 L318 812"/>
+      <path id="c-roel" d="M318 812 L830 400"/>
+      <path d="M318 812 L300 930"/><path d="M318 812 L830 880"/>
+    </g>
+    <g stroke="rgba(255,255,255,.12)" stroke-width="1.5" stroke-dasharray="10 12">
+      <path d="M-30 45 L470 138"/><path d="M470 138 L830 470"/><path d="M-10 175 L318 812"/><path d="M318 812 L830 400"/>
+    </g>
+  </g>
+  <circle cx="318" cy="812" r="34" fill="#08080f" stroke="#1c1c30" stroke-width="22"/>
+  <!-- Nombres de calles -->
+  <g font-family="Poppins,sans-serif" font-size="15" font-weight="600" fill="#8b8bab" letter-spacing=".04em">
+    <text transform="translate(150 78) rotate(10.6)">Calle 2 de Abril</text>
+    <text transform="translate(560 255) rotate(42.5)">Av. Junco de la Vega</text>
+    <text transform="translate(18 170) rotate(-63.9)">Pirineos</text>
+    <text transform="translate(118 420) rotate(62.8)">Av. Eugenio Garza Sada</text>
+    <text transform="translate(505 694) rotate(-38.8)">Av. Fernando García Roel</text>
+  </g>
+  <!-- Edificios -->
+  <g font-family="Poppins,sans-serif" font-weight="700" letter-spacing=".08em">
+    <path d="M545 285 L640 380 L690 440 L640 490 L575 480 L585 430 L540 330 Z" fill="#15152a" stroke="rgba(255,255,255,.12)"/>
+    <text x="600" y="420" font-size="12" fill="#6f6f90" transform="rotate(48 600 420)">RESIDENCIAS</text>
+    <rect x="245" y="368" width="100" height="112" rx="6" fill="#17172c" stroke="rgba(255,255,255,.18)"/>
+    <text x="295" y="430" font-size="15" fill="#c9c9e0" text-anchor="middle">CEDES</text>
+    <rect x="430" y="790" width="100" height="52" rx="6" fill="#15152a" stroke="rgba(255,255,255,.12)"/>
+    <text x="480" y="821" font-size="13" fill="#6f6f90" text-anchor="middle">RECTORÍA</text>
+    <rect x="410" y="596" width="34" height="22" rx="4" fill="#1b1b33" stroke="rgba(255,255,255,.3)"/>
+    <text x="452" y="612" font-size="11" fill="#9d9dba">CASETA</text>
+    <!-- E2 -->
+    <path id="e2" d="M262 286 L304 310 L452 168 L414 146 Z" fill="rgba(168,85,247,.22)" stroke="#A855F7" stroke-width="2"/>
+    <text font-size="14" fill="#e9d5ff" text-anchor="middle" transform="translate(357 230) rotate(-44)">ESTACIONAMIENTO E2</text>
+    <!-- Expedition -->
+    <circle cx="336" cy="682" r="90" fill="url(#gHalo)" class="halo"/>
+    <rect id="expedition" x="282" y="630" width="108" height="104" rx="8" fill="rgba(34,211,238,.16)" stroke="#22D3EE" stroke-width="2.5"/>
+    <text x="336" y="676" font-size="15" fill="#fff" text-anchor="middle">EXPEDITION</text>
+    <text x="336" y="696" font-size="12" fill="#a5f3fc" text-anchor="middle" letter-spacing=".3em">FEMSA</text>
+    <text x="336" y="716" font-size="9.5" fill="#a5f3fc" text-anchor="middle" font-weight="500" letter-spacing=".06em">Salón Polivalente</text>
+  </g>
+  <!-- Rutas -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path class="ruta coche" id="rCoche" marker-end="url(#mFlecha)" d="M700 352 L478 146 L446 172 L382 230" stroke="url(#gRuta)" stroke-width="7" filter="url(#fBrillo)"/>
+    <path class="ruta pie" id="rPie" d="M300 300 L322 326 L356 360 L384 400 L392 470 L396 560 L400 600 L398 636" stroke="#22D3EE" stroke-width="5" stroke-dasharray="2 11"/>
+    <path class="ruta taxi" id="rTaxi" d="M640 552 L420 730 L392 722" stroke="#F59E0B" stroke-width="7" filter="url(#fBrillo)"/>
+  </g>
+  <!-- Pines -->
+  <g font-family="Poppins,sans-serif" font-weight="800" font-size="17" text-anchor="middle">
+    <g class="pin coche" data-p="1" transform="translate(488 112)"><circle r="19" fill="url(#gPin)" stroke="#fff" stroke-width="2.5"/><text y="6" fill="#fff">1</text></g>
+    <g class="pin coche" data-p="2" transform="translate(318 230)"><circle r="19" fill="url(#gPin)" stroke="#fff" stroke-width="2.5"/><text y="6" fill="#fff">2</text></g>
+    <g class="pin coche" data-p="3" transform="translate(372 462)"><circle r="19" fill="url(#gPin)" stroke="#fff" stroke-width="2.5"/><text y="6" fill="#fff">3</text></g>
+    <g class="pin coche" data-p="4" transform="translate(380 586)"><circle r="19" fill="url(#gPin)" stroke="#fff" stroke-width="2.5"/><text y="6" fill="#fff">4</text></g>
+    <g class="pin coche" data-p="5" transform="translate(420 650)"><circle r="19" fill="url(#gPin)" stroke="#fff" stroke-width="2.5"/><text y="6" fill="#fff">5</text></g>
+    <g class="pin taxi" data-p="A" transform="translate(384 752)"><circle r="19" fill="#F59E0B" stroke="#fff" stroke-width="2.5"/><text y="6" fill="#0b0b10">A</text></g>
+  </g>
+</svg>
+
+      <figcaption>Croquis ilustrativo, sin escala.</figcaption>
+    </figure>
+    <div class="pasos-col rv">
+      <div class="modos" role="tablist" aria-label="Cómo llegas">
+        <button type="button" role="tab" id="tab-coche" aria-selected="true" aria-controls="pasos-coche" data-modo="coche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 17h14M6 17v2M18 17v2M4 13l2-6h12l2 6v4H4z"/><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/></svg>En mi coche</button>
+        <button type="button" role="tab" id="tab-taxi" aria-selected="false" aria-controls="pasos-taxi" data-modo="taxi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>En taxi o Uber</button>
+      </div>
+      <ol class="pasos" id="pasos-coche" role="tabpanel" aria-labelledby="tab-coche">
+        <li data-p="1"><span class="pn">1</span><div><b>Entra al estacionamiento E2</b>por Av. Junco de la Vega, casi esquina con Calle 2 de Abril. Dile al guardia que vienes a Expedition.</div></li>
+        <li data-p="2"><span class="pn">2</span><div><b>Estaciónate donde haya lugar</b>El E2 tiene cinco niveles y dos sótanos.</div></li>
+        <li data-p="3"><span class="pn">3</span><div><b>Camina hacia Expedition</b>Es un recorrido corto. A medio camino pasas frente al edificio CEDES.</div></li>
+        <li data-p="4"><span class="pn">4</span><div><b>Avisa en la caseta de acceso</b>Dile al guardia que vienes a Expedition y que te esperan en la recepción.</div></li>
+        <li data-p="5"><span class="pn">5</span><div><b>Sube al Salón Polivalente</b>Ya dentro, ve a los elevadores: están a la derecha, después de la Science Gallery y el mural de socios corporativos.</div></li>
+      </ol>
+      <ol class="pasos" id="pasos-taxi" role="tabpanel" aria-labelledby="tab-taxi" hidden>
+        <li data-p="A"><span class="pn a">A</span><div><b>Baja en la entrada principal de Expedition</b>Está sobre Av. Fernando García Roel, a pocos metros de Av. Eugenio Garza Sada. Aplica también si te trae otra persona.</div></li>
+        <li data-p="5"><span class="pn">5</span><div><b>Sube al Salón Polivalente</b>Ya dentro, ve a los elevadores: están a la derecha, después de la Science Gallery y el mural de socios corporativos.</div></li>
+      </ol>
+      <div class="llegar-ctas">
+        <a class="btn prim sm" id="lMaps" href="https://share.google/H3y2cSyO3PRK8MMR4" data-coche="https://share.google/H3y2cSyO3PRK8MMR4" data-taxi="https://www.google.com/maps/search/?api=1&amp;query=Expedition+FEMSA+Av.+Fernando+Garc%C3%ADa+Roel+Monterrey" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Google Maps</a>
+        <a class="btn sm" id="lWaze" href="https://waze.com/ul?q=Estacionamiento%20E2%20Tec%20de%20Monterrey&amp;navigate=yes" data-coche="https://waze.com/ul?q=Estacionamiento%20E2%20Tec%20de%20Monterrey&amp;navigate=yes" data-taxi="https://waze.com/ul?q=Expedition%20FEMSA%20Monterrey&amp;navigate=yes" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>Waze</a>
+        <button class="btn sm" type="button" id="lVideo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ver en video</button>
+        <a class="btn sm" href="img/llegar/croquis-innovai-2026.jpg" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Descargar croquis</a>
+      </div>
+      <p class="llegar-nota" id="lNotaTaxi" hidden>Para tu app escribe: <b>Expedition FEMSA, Av. Fernando García Roel</b><button class="copy" type="button" id="copiarDir">Copiar</button></p>
+    </div>
+  </div>
+</section>
+
+<dialog id="dlgLlegar" class="dlg-llegar" aria-label="Video: cómo llegar a InnovAI 2026">
+  <button class="cerrar" type="button" id="cerrarLlegar" aria-label="Cerrar">×</button>
+  <video id="vLlegar" controls playsinline preload="none" poster="video/como-llegar.jpg" src="video/como-llegar.mp4"></video>
+</dialog>
 
 <section class="bloque wrap" id="costos" style="padding-top:0" aria-labelledby="t-costos">
   <div class="cab rv">
@@ -723,5 +889,23 @@ footer .logos img{height:42px;width:auto}
 })();
 </script>
 
+<script>
+(()=>{const app=document.getElementById('llegarApp');if(!app)return;
+const pins=app.querySelectorAll('.mapa .pin'),tabs=app.querySelectorAll('.modos button'),
+maps=document.getElementById('lMaps'),waze=document.getElementById('lWaze'),nota=document.getElementById('lNotaTaxi');
+const marca=p=>{pins.forEach(g=>g.classList.toggle('on',g.dataset.p===p));app.querySelectorAll('.pasos li').forEach(li=>li.classList.toggle('on',li.dataset.p===p))};
+app.querySelectorAll('.pasos li').forEach(li=>{li.addEventListener('mouseenter',()=>marca(li.dataset.p));li.addEventListener('mouseleave',()=>marca(null));li.addEventListener('click',()=>marca(li.dataset.p))});
+pins.forEach(g=>{g.style.cursor='pointer';g.addEventListener('click',()=>{const m=g.dataset.p==='A'?'taxi':(app.dataset.modo==='taxi'&&g.dataset.p==='5'?'taxi':'coche');modo(m);marca(g.dataset.p)})});
+function modo(m){app.dataset.modo=m;tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.modo===m));
+document.getElementById('pasos-coche').hidden=m!=='coche';document.getElementById('pasos-taxi').hidden=m!=='taxi';
+maps.href=maps.dataset[m];waze.href=waze.dataset[m];nota.hidden=m!=='taxi';marca(null)}
+tabs.forEach(t=>t.addEventListener('click',()=>modo(t.dataset.modo)));
+const cd=document.getElementById('copiarDir');cd.addEventListener('click',()=>{try{navigator.clipboard.writeText('Expedition FEMSA, Av. Fernando García Roel, Tecnológico, Monterrey, N.L.');cd.textContent='Copiado'}catch(e){}});
+const d=document.getElementById('dlgLlegar'),v=document.getElementById('vLlegar');
+document.getElementById('lVideo').addEventListener('click',()=>{d.showModal();v.play().catch(()=>{})});
+const cerrar=()=>{v.pause();d.close()};document.getElementById('cerrarLlegar').addEventListener('click',cerrar);
+d.addEventListener('click',e=>{if(e.target===d)cerrar()});d.addEventListener('close',()=>v.pause());
+})();
+</script>
 </body>
 </html>
