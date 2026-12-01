@@ -217,6 +217,7 @@ dialog[open] .modal{animation:sube .5s var(--ease)}
 .modal{position:relative;display:grid;grid-template-columns:200px minmax(0,1fr);border-radius:28px;overflow:hidden;background:#0e0e1a;border:1px solid rgba(168,85,247,.45);box-shadow:0 50px 120px -30px rgba(168,85,247,.6)}
 .modal .mf{position:relative;background:radial-gradient(70% 60% at 50% 60%,rgba(168,85,247,.5),transparent 70%),#0d0b1c;min-height:260px}
 .modal .mf img{position:absolute;left:50%;bottom:0;height:88%;width:auto;max-width:none;transform:translateX(-50%)}
+.mf img[src$="mario.webp"]{transform:translateX(-58%);-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent 80%);mask-image:linear-gradient(90deg,#000 62%,transparent 80%)}
 .modal .mt{padding:34px 34px 30px}
 .modal h3{font-size:1.6rem;margin-top:8px}
 .modal .c{color:var(--ciano);font-size:.94rem;margin-top:6px}
@@ -438,8 +439,8 @@ footer .logos img{height:42px;width:auto}
     <div class="it menor rv" data-ini="16:15" data-fin="16:20"><time>16:15</time><div><h3>Bienvenida<span class="vivo">EN VIVO</span></h3></div></div>
     <div class="it rv" data-ini="16:20" data-fin="16:35"><time>16:20<small>15 MIN</small></time>
       <div><div class="tipo">Presentación · Tec de Monterrey</div><h3>Distrito de Innovación Monterrey: transformando conocimiento en innovación, emprendimiento y desarrollo económico<span class="vivo">EN VIVO</span></h3>
-      <div class="quien"><strong>Edgar Muñiz Ávila</strong> · Director de Proyectos Estratégicos de Innovación</div></div>
-      <div class="caras"><span><img src="img/cut/edgar.webp" alt=""></span></div></div>
+      <div class="quien"><strong>Mario Saldaña</strong> · Director de Relaciones Corporativas y Atracción del Distrito de Innovación</div></div>
+      <div class="caras"><span><img src="img/cut/mario.webp" alt=""></span></div></div>
     <div class="it star rv" data-ini="16:35" data-fin="17:35"><time>16:35<small>60 MIN</small></time>
       <div><div class="tipo">Keynote · Grupo Berel</div><h3>Más allá de las pinturas<span class="vivo">EN VIVO</span></h3>
       <div class="quien"><strong>Aurelio Rico Cavazos</strong> · Director de Innovación</div></div>
@@ -469,7 +470,7 @@ footer .logos img{height:42px;width:auto}
   </div>
   <div class="pg">
     <button class="pc key rv" type="button" data-p="aurelio"><span class="mas" aria-hidden="true">+</span><div class="esc"><img src="img/cut/aurelio.webp" alt=""></div><div class="info"><div class="rol">Keynote · 16:35</div><h3>Aurelio Rico Cavazos</h3><div class="cargo">Director de Innovación, Grupo Berel</div><div class="tema">Más allá de las pinturas</div></div></button>
-    <button class="pc rv" type="button" data-p="edgar"><span class="mas" aria-hidden="true">+</span><div class="esc"><img src="img/cut/edgar.webp" alt=""></div><div class="info"><div class="rol">Presentación · 16:20</div><h3>Edgar Muñiz Ávila</h3><div class="cargo">Director de Proyectos Estratégicos de Innovación, Tec de Monterrey</div><div class="tema">Distrito de Innovación Monterrey</div></div></button>
+    <button class="pc rv" type="button" data-p="mario"><span class="mas" aria-hidden="true">+</span><div class="esc"><img src="img/cut/mario.webp" alt=""></div><div class="info"><div class="rol">Presentación · 16:20</div><h3>Mario Saldaña</h3><div class="cargo">Director de Relaciones Corporativas y Atracción del Distrito de Innovación, Tec de Monterrey</div><div class="tema">Distrito de Innovación Monterrey</div></div></button>
     <button class="pc rv" type="button" data-p="federico"><span class="mas" aria-hidden="true">+</span><div class="esc"><img src="img/cut/federico.webp" alt=""></div><div class="info"><div class="rol">Conferencia · 17:35</div><h3>Federico Muciño García</h3><div class="cargo">CEO, Epscon</div><div class="tema">Ahorros en compra de energía potenciados por la IA</div></div></button>
     <button class="pc rv" type="button" data-p="hector"><span class="mas" aria-hidden="true">+</span><div class="esc"><img src="img/cut/hector.webp" alt=""></div><div class="info"><div class="rol">Panelista · 18:00</div><h3>Héctor González</h3><div class="cargo">Presidente, Kernel Servicios en Informática</div><div class="tema">Casos reales de innovación empresarial habilitada con IA</div></div></button>
     <button class="pc rv" type="button" data-p="aureliano"><span class="mas" aria-hidden="true">+</span><div class="esc"><img src="img/cut/aureliano.webp" alt=""></div><div class="info"><div class="rol">Panelista · 18:00</div><h3>Aureliano Rivera</h3><div class="cargo">CEO, Nexolution</div><div class="tema">Casos reales de innovación empresarial habilitada con IA</div></div></button>
@@ -504,7 +505,7 @@ footer .logos img{height:42px;width:auto}
       <button class="vi" type="button" data-v="video/promo-4.mp4" data-r="Promo · Casos reales de innovación empresarial con IA"><span class="th"><img src="video/promo-4.jpg" alt=""></span><span><b>Casos reales de innovación empresarial con IA</b><small>Panel</small></span></button>
       <button class="vi" type="button" data-v="video/promo-5.mp4" data-r="Promo · Agentic Intelligence"><span class="th"><img src="video/promo-5.jpg" alt=""></span><span><b>Agentic Intelligence</b><small>Conferencia · Centry</small></span></button>
       <h4>Semblanzas</h4>
-      <button class="vi" type="button" data-v="video/sem-edgar.mp4" data-r="Presentación · Edgar Muñiz Ávila"><span class="th"><img src="video/sem-edgar.jpg" alt=""></span><span><b>Edgar Muñiz Ávila</b><small>Presentación · Tec de Monterrey</small></span></button>
+      <button class="vi" type="button" data-v="video/sem-mario.mp4" data-r="Presentación · Mario Saldaña"><span class="th"><img src="video/sem-mario.jpg" alt=""></span><span><b>Mario Saldaña</b><small>Presentación · Tec de Monterrey</small></span></button>
       <button class="vi" type="button" data-v="video/sem-aurelio.mp4" data-r="Keynote · Aurelio Rico Cavazos"><span class="th"><img src="video/sem-aurelio.jpg" alt=""></span><span><b>Aurelio Rico Cavazos</b><small>Keynote · Grupo Berel</small></span></button>
       <button class="vi" type="button" data-v="video/sem-federico.mp4" data-r="Conferencia · Federico Muciño García"><span class="th"><img src="video/sem-federico.jpg" alt=""></span><span><b>Federico Muciño García</b><small>Conferencia · Epscon</small></span></button>
       <button class="vi" type="button" data-v="video/sem-hector.mp4" data-r="Panel · Héctor González"><span class="th"><img src="video/sem-hector.jpg" alt=""></span><span><b>Héctor González</b><small>Panel · Kernel</small></span></button>
@@ -610,7 +611,7 @@ footer .logos img{height:42px;width:auto}
 
   /* Semblanzas */
   var P={
-    edgar:["Presentación · 16:20","Edgar Muñiz Ávila","Director de Proyectos Estratégicos de Innovación, Tecnológico de Monterrey","Se ha desempeñado como directivo en el Tecnológico de Monterrey en diferentes cargos relacionados con emprendimiento e innovación; una de sus responsabilidades ha sido el diseño de Polos de Emprendimiento e Innovación como parte de la Visión 2030 del Tec. Es consultor y consejero de diferentes empresas y actualmente es cofundador de EcomakerKids, iniciativa enfocada en desarrollar habilidades de emprendimiento en niños y jóvenes. Presenta “Distrito de Innovación Monterrey: transformando conocimiento en innovación, emprendimiento y desarrollo económico”.","edgar"],
+    mario:["Presentación · 16:20","Mario Saldaña","Director de Relaciones Corporativas y Atracción del Distrito de Innovación de Monterrey, Tecnológico de Monterrey","Se especializa en modelos y metodologías de innovación, con un enfoque estratégico en Design Thinking y Prospectiva Estratégica. Actualmente es Director de Relaciones Corporativas y Atracción del Distrito de Innovación de Monterrey en el Tecnológico de Monterrey, donde es responsable de fomentar la colaboración entre la academia, la industria y el ecosistema de innovación. Presenta “Distrito de Innovación Monterrey: transformando conocimiento en innovación, emprendimiento y desarrollo económico”.","mario"],
     aurelio:["Keynote · 16:35","Aurelio Rico Cavazos","Director de Innovación, Grupo Berel","Ingeniero con MBA de EGADE Business School y egresado del programa D-1 del IPADE. Tiene más de 35 años en la industria de pinturas y recubrimientos, donde fue Gerente de Investigación y Desarrollo y Gerente de Ventas Industriales. Fue Presidente del Instituto Mexicano de Pinturas y Tintas, sección Monterrey, y hoy es Vicepresidente de ANAFAPYT. Bajo su gestión, Berel fue reconocido dos veces por los R&D 100 Awards por Berelex Green y la Pintura Autoenfriante.","aurelio"],
     federico:["Conferencia empresarial · 17:35","Federico Muciño García","CEO, Epscon","Ingeniero Mecánico Electricista por el Tec de Monterrey, M. Sc. en Ingeniería Eléctrica para Redes Inteligentes por el Instituto Politécnico de Grenoble (Francia) y MBA por IPADE Business School. Certified Energy Procurement Professional por The Association of Energy Engineers. Tiene más de 10 años de experiencia en el sector eléctrico en México y el extranjero, con expertise comercial, regulatorio y técnico. En 2017 fundó EPSCON, donde es Director General y Socio Consultor. Presenta “Ahorros en compra de energía potenciados por la IA”.","federico"],
     hector:["Panelista · 18:00","Héctor Joel González Santos","Presidente, Kernel Servicios en Informática","Presidente de Kernel, firma con más de 35 años en el mercado, y Líder Auditor CMMI que ha ayudado a certificar a más de 1,000 organizaciones. Ingeniero por la Universidad Regiomontana, Maestro en Ciencias de TI por Carnegie Mellon y con estudios de Alta Dirección en el IPADE. Presidió el Monterrey IT Cluster (2023 a 2025) y es socio fundador del CII.IA, que reúne a más de 50 empresas de IA.","hector"],
@@ -643,7 +644,7 @@ footer .logos img{height:42px;width:auto}
     if(auto){ var pr=player.play(); if(pr&&pr.catch) pr.catch(function(){}); }
   }
   [].forEach.call(document.querySelectorAll(".vi[data-v]"),function(x){ x.addEventListener("click",function(){ verVideo(x.dataset.v,x.dataset.r,true) }) });
-  var VID={aurelio:1,hector:1,aureliano:1,angel:1,jose:1,federico:1,edgar:1};
+  var VID={aurelio:1,hector:1,aureliano:1,angel:1,jose:1,federico:1,mario:1};
 
   /* Promo general */
   var pv=document.getElementById("promoVid"), pt=document.getElementById("promoTapa");
